@@ -659,9 +659,8 @@ public class CoffeeOrderFragment extends Fragment {
 
     private void showMethodGrid(List<CoffeeMethod> methods) {
         List<View> cards = new ArrayList<>();
-        int limit = Math.min(methods.size(), 6);
-        for (int i = 0; i < limit; i++) {
-            cards.add(createMethodCard(methods.get(i)));
+        for (CoffeeMethod method : methods) {
+            cards.add(createMethodCard(method));
         }
 
         int columns = 3;

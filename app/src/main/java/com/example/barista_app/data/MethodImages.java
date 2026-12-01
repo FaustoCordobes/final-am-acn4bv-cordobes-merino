@@ -23,6 +23,8 @@ public final class MethodImages {
                 return "https://images.unsplash.com/photo-1579895146085-8445603b1b01";
             case "expreso":
                 return "https://images.unsplash.com/photo-1775050703667-9a42451dbe0b";
+            case "aeropress":
+                return "https://images.unsplash.com/photo-1670950444753-805b4fb5a00e";
             default:
                 return "";
         }
