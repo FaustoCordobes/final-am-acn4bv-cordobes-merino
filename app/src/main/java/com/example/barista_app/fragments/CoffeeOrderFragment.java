@@ -40,7 +40,9 @@ import com.example.barista_app.data.ImageUploader;
 import com.example.barista_app.data.MethodImages;
 import com.example.barista_app.data.MethodRepository;
 import com.example.barista_app.data.RecipeRepository;
+import com.example.barista_app.data.TipRepository;
 import com.example.barista_app.models.CoffeeMethod;
+import com.example.barista_app.models.CoffeeTip;
 import com.example.barista_app.models.Recipe;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -78,6 +80,7 @@ public class CoffeeOrderFragment extends Fragment {
 
     private final MethodRepository methodRepository = new MethodRepository();
     private final RecipeRepository recipeRepository = new RecipeRepository();
+    private final TipRepository tipRepository = new TipRepository();
     private ImageView recipePhotoPreview;
     private Uri selectedPhotoUri;
     private TextView statRecipesTextView;
@@ -99,7 +102,8 @@ public class CoffeeOrderFragment extends Fragment {
     private CoffeeMethod selectedMethod;
     private int selectedAmount;
     private String selectedIntensity;
-
+    private View homeTipContainer;
+    private TextView homeTipText;
     private final Handler stopwatchHandler = new Handler(Looper.getMainLooper());
     private int elapsedSeconds = 0;
     private boolean isStopwatchRunning = false;
@@ -186,6 +190,10 @@ public class CoffeeOrderFragment extends Fragment {
         statAverageTextView = view.findViewById(R.id.stat_average);
         recentEmptyTextView = view.findViewById(R.id.home_recent_empty);
         recentContainer = view.findViewById(R.id.home_recent_container);
+
+        homeTipContainer = view.findViewById(R.id.home_tip_container);
+        homeTipText = view.findViewById(R.id.home_tip_text);
+
         view.findViewById(R.id.home_see_all).setOnClickListener(v -> ((MainActivity) requireActivity()).selectTab(R.id.nav_me));
         ButtonCalcTimer calcButton = view.findViewById(R.id.btn_open_timer_calc);
         calcButton.setOnButtonClickListener(() ->requireActivity().getSupportFragmentManager().beginTransaction()
@@ -198,7 +206,7 @@ public class CoffeeOrderFragment extends Fragment {
                 openMethodDetail(selectedMethod);
             }
         });
-
+        loadHomeTip();
         loadMethods();
     }
 
@@ -211,6 +219,27 @@ public class CoffeeOrderFragment extends Fragment {
     public void onResume() {
         super.onResume();
         loadActivity();
+    }
+
+    private void loadHomeTip() {
+        tipRepository.loadTips(new TipRepository.TipsCallback() {
+            @Override
+            public void onSuccess(List<CoffeeTip> tips) {
+                if (!isAdded()) {
+                    return;
+                }
+                CoffeeTip tip = TipRepository.randomGeneral(tips);
+                if (tip == null) {
+                    return;
+                }
+                homeTipText.setText(tip.getText());
+                homeTipContainer.setVisibility(View.VISIBLE);
+            }
+
+            @Override
+            public void onError(Exception exception) {
+            }
+        });
     }
 
     private void loadActivity() {
@@ -441,7 +470,7 @@ public class CoffeeOrderFragment extends Fragment {
         waterAmountTextView.setText(getString(R.string.label_water_amount, selectedAmount));
         coffeeAmountResultTextView.setText(getString(R.string.label_coffee_amount, coffeeGrams));
         estimatedTimeTextView.setText(getString(R.string.label_estimated_time, selectedMethod.getBrewTime()));
-        tipTextView.setText(getTipForMethod());
+        showTip();
     }
 
     private int getRatioForIntensity(String intensity) {
@@ -453,7 +482,26 @@ public class CoffeeOrderFragment extends Fragment {
         }
         return baseRatio;
     }
+    private void showTip() {
+        tipTextView.setText(getTipForMethod());
+        String methodId = selectedMethod.getId();
+        tipRepository.loadTips(new TipRepository.TipsCallback() {
+            @Override
+            public void onSuccess(List<CoffeeTip> tips) {
+                if (!isAdded()) {
+                    return;
+                }
+                CoffeeTip tip = TipRepository.randomForMethod(tips, methodId);
+                if (tip != null) {
+                    tipTextView.setText(tip.getText());
+                }
+            }
 
+            @Override
+            public void onError(Exception exception) {
+            }
+        });
+    }
     private String getTipForMethod() {
         switch (selectedMethod.getId()) {
             case "prensa":

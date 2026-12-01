@@ -32,6 +32,32 @@
                 style="@style/Text.Barista.Subtitle" />
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/home_tip_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_card"
+            android:background="@drawable/bg_tip"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_screen"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home_tip_title"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                style="@style/Text.Barista.Label" />
+
+            <TextView
+                android:id="@+id/home_tip_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                style="@style/Text.Barista.Subtitle" />
+        </LinearLayout>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

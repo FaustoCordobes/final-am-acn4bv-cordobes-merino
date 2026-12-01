@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.barista_app.data.MethodRepository;
+import com.example.barista_app.data.TipSeeder;
 import com.example.barista_app.models.CoffeeMethod;
 import com.google.android.material.color.MaterialColors;
 import com.google.firebase.auth.FirebaseAuth;
@@ -70,6 +71,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
         router = new NavigationRouter();
+
+        //new TipSeeder().seed();
+
         methodRepository = new MethodRepository();
         loadingView = findViewById(R.id.main_loading);
         bottomNavCard = findViewById(R.id.bottom_nav_card);

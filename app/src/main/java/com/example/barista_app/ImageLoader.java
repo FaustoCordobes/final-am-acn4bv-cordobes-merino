@@ -21,7 +21,6 @@ public final class ImageLoader {
             return;
         }
 
-
         Glide.with(target)
                 .load(url)
                 .placeholder(new ColorDrawable(ContextCompat.getColor(target.getContext(), R.color.ds_header_light)))

@@ -220,4 +220,6 @@
     <string name="grind_blocked_hint">Molelo primero y elegí «Molido» para continuar.</string>
     <string name="recipe_back_description">Volver</string>
     <string name="recipe_share_signature">Creado con %1$s</string>
+
+    <string name="home_tip_title">Tip del barista</string>
 </resources>
