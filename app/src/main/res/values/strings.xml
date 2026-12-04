@@ -230,4 +230,12 @@
     <string name="verify_email_error">No pudimos enviar el correo de verificación</string>
     <string name="verify_status_verified">✓ Correo verificado</string>
     <string name="verify_status_pending">Correo sin verificar · Tocá para reenviar</string>
+    <string name="edit_profile_title">Editar perfil</string>
+    <string name="edit_profile_email_format">Correo: %1$s</string>
+    <string name="edit_profile_save">Guardar cambios</string>
+    <string name="edit_profile_change_password">Cambiar contraseña</string>
+    <string name="edit_profile_no_changes">No hiciste cambios en tu nombre</string>
+    <string name="edit_profile_saved">Perfil actualizado</string>
+    <string name="edit_profile_error">No se pudo actualizar el perfil. Probá de nuevo</string>
+    <string name="profile_account_title">Cuenta</string>
 </resources>

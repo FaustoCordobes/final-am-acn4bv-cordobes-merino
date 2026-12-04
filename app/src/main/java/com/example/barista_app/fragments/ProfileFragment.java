@@ -19,6 +19,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.barista_app.EditProfileActivity;
 import com.example.barista_app.LoginActivity;
 import com.example.barista_app.R;
 import com.example.barista_app.RecipeDetailActivity;
@@ -49,6 +50,7 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
     private TextView averageValueTextView;
     private TextView emptyTextView;
     private TextView verifyStatusTextView;
+    private String currentUsername = "";
 
     public ProfileFragment() {
 
@@ -92,6 +94,8 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
         recipeAdapter = new ProfileRecipeAdapter(this);
         recipesList.setAdapter(recipeAdapter);
 
+        view.findViewById(R.id.profile_edit_row).setOnClickListener(v -> openEditProfile());
+
         Button logoutButton = view.findViewById(R.id.logoutBtn);
         logoutButton.setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
@@ -131,11 +135,25 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
                         return;
                     }
                     String username = userDocument.getString("username");
+                    currentUsername = username != null ? username : "";
                     nameTextView.setText(username != null ? username : getString(R.string.profile_no_name));
                     if (username != null && !username.isEmpty()) {
                         avatarTextView.setText(username.substring(0, 1).toUpperCase(Locale.getDefault()));
                     }
                 });
+    }
+
+    private void openEditProfile() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            return;
+        }
+        Intent intent = new Intent(requireContext(), EditProfileActivity.class);
+        Bundle profileData = new Bundle();
+        profileData.putString(EditProfileActivity.EXTRA_USERNAME, currentUsername);
+        profileData.putString(EditProfileActivity.EXTRA_EMAIL, user.getEmail());
+        intent.putExtras(profileData);
+        startActivity(intent);
     }
 
     private void showVerificationStatus() {

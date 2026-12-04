@@ -28,6 +28,10 @@
             android:name=".MethodDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".EditProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".RecipeDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

@@ -42,4 +42,5 @@
     <dimen name="nav_tab_gap">8dp</dimen>
     <dimen name="choice_height">48dp</dimen>
     <dimen name="choice_gap">8dp</dimen>
+    <dimen name="icon_button_padding">9dp</dimen>
 </resources>
