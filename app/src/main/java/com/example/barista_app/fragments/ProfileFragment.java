@@ -19,6 +19,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.barista_app.BrewHistoryActivity;
 import com.example.barista_app.EditProfileActivity;
 import com.example.barista_app.LoginActivity;
 import com.example.barista_app.R;
@@ -95,6 +96,8 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
         recipesList.setAdapter(recipeAdapter);
 
         view.findViewById(R.id.profile_edit_row).setOnClickListener(v -> openEditProfile());
+        view.findViewById(R.id.profile_history_row).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), BrewHistoryActivity.class)));
 
         Button logoutButton = view.findViewById(R.id.logoutBtn);
         logoutButton.setOnClickListener(v -> {

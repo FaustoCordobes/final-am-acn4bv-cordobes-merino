@@ -41,6 +41,8 @@ import com.example.barista_app.data.MethodImages;
 import com.example.barista_app.data.MethodRepository;
 import com.example.barista_app.data.RecipeRepository;
 import com.example.barista_app.data.TipRepository;
+import com.example.barista_app.data.local.BrewEntry;
+import com.example.barista_app.data.local.BrewHistoryRepository;
 import com.example.barista_app.models.CoffeeMethod;
 import com.example.barista_app.models.CoffeeTip;
 import com.example.barista_app.models.Recipe;
@@ -167,6 +169,7 @@ public class CoffeeOrderFragment extends Fragment {
         step3ContinueButton = view.findViewById(R.id.step3ContinueButton);
         Button stopwatchResetButton = view.findViewById(R.id.stopwatchResetButton);
         Button addToIdealButton = view.findViewById(R.id.addToIdealButton);
+        Button markBrewedButton = view.findViewById(R.id.markBrewedButton);
         Button step4BackButton = view.findViewById(R.id.step4BackButton);
         Button idealBackButton = view.findViewById(R.id.idealBackButton);
 
@@ -179,6 +182,7 @@ public class CoffeeOrderFragment extends Fragment {
         stopwatchStartButton.setOnClickListener(v -> toggleStopwatch());
         stopwatchResetButton.setOnClickListener(v -> resetStopwatch());
         addToIdealButton.setOnClickListener(v -> saveCurrentRecipeToIdeal());
+        markBrewedButton.setOnClickListener(v -> saveBrewToHistory());
         step4BackButton.setOnClickListener(v -> goBackToStep3());
 
         idealBackButton.setOnClickListener(v -> goBackToOptionsFromIdeal());
@@ -569,6 +573,29 @@ public class CoffeeOrderFragment extends Fragment {
         resetStopwatch();
         step4Container.setVisibility(View.GONE);
         optionsContainer.setVisibility(View.VISIBLE);
+    }
+
+    private void saveBrewToHistory() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || selectedMethod == null) {
+            return;
+        }
+        int ratio = getRatioForIntensity(selectedIntensity);
+        BrewEntry entry = new BrewEntry();
+        entry.setOwnerId(user.getUid());
+        entry.setMethodName(selectedMethod.getName());
+        entry.setWaterMl(selectedAmount);
+        entry.setCoffeeGrams(Math.round((float) selectedAmount / ratio));
+        entry.setIntensity(selectedIntensity);
+        entry.setBrewSeconds(elapsedSeconds);
+        entry.setCreatedAt(System.currentTimeMillis());
+
+        new BrewHistoryRepository(requireContext()).save(entry, () -> {
+            if (!isAdded()) {
+                return;
+            }
+            Toast.makeText(requireContext(), R.string.history_saved, Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void saveRecipeToFirestore(int coffeeGrams) {

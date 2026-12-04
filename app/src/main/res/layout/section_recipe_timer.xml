@@ -101,6 +101,14 @@
     </LinearLayout>
 
     <Button
+        android:id="@+id/markBrewedButton"
+        style="@style/Widget.Barista.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_card"
+        android:text="@string/btn_mark_brewed" />
+
+    <Button
         android:id="@+id/recipePickPhotoButton"
         style="@style/Widget.Barista.Button.Outlined"
         android:layout_width="match_parent"

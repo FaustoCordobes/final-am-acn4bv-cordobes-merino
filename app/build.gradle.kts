@@ -55,5 +55,7 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("com.google.firebase:firebase-auth")
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
 
 }

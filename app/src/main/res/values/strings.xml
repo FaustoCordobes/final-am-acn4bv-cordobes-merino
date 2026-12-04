@@ -238,4 +238,21 @@
     <string name="edit_profile_saved">Perfil actualizado</string>
     <string name="edit_profile_error">No se pudo actualizar el perfil. Probá de nuevo</string>
     <string name="profile_account_title">Cuenta</string>
+    <string name="btn_mark_brewed">☕ Ya lo preparé</string>
+    <string name="history_saved">Café guardado en tu historial</string>
+    <string name="history_label">Guardado en este celular</string>
+    <string name="history_title">Mi historial de cafés</string>
+    <string name="history_empty">Todavía no preparaste ningún café. Cuando termines uno, tocá «Ya lo preparé» en el paso 4.</string>
+    <string name="history_row_date_with_time">%1$s · Preparado en %2$s</string>
+    <string name="history_delete_description">Borrar del historial</string>
+    <string name="history_entry_deleted">Café borrado del historial</string>
+    <string name="history_clear">Borrar todo el historial</string>
+    <string name="history_clear_dialog_title">¿Borrar todo el historial?</string>
+    <string name="history_clear_dialog_message">Se borran todos los cafés guardados en este celular. No se puede deshacer.</string>
+    <string name="history_clear_dialog_confirm">Borrar todo</string>
+    <string name="history_cleared">Historial borrado</string>
+    <plurals name="history_count">
+        <item quantity="one">%1$d café preparado</item>
+        <item quantity="other">%1$d cafés preparados</item>
+    </plurals>
 </resources>

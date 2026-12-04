@@ -28,6 +28,9 @@
             android:name=".MethodDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".BrewHistoryActivity"
+            android:exported="false" />
+        <activity
             android:name=".EditProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

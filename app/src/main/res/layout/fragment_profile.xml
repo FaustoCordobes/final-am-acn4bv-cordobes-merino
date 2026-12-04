@@ -199,6 +199,20 @@
                         android:padding="@dimen/spacing_screen"
                         android:text="@string/edit_profile_title"
                         style="@style/Text.Barista.Row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/profile_divider"
+                        android:background="?attr/colorOutline" />
+
+                    <TextView
+                        android:id="@+id/profile_history_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:padding="@dimen/spacing_screen"
+                        android:text="@string/history_title"
+                        style="@style/Text.Barista.Row" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
