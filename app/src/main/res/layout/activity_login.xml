@@ -148,6 +148,17 @@
                 android:inputType="textPassword"
                 android:visibility="gone" />
 
+            <TextView
+                android:id="@+id/login_forgot_password"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/spacing_card"
+                android:paddingTop="@dimen/spacing_small"
+                android:paddingBottom="@dimen/spacing_small"
+                android:text="@string/login_forgot_password"
+                style="@style/Text.Barista.Link" />
+
             <Button
                 android:id="@+id/login_button"
                 style="@style/Widget.Barista.Button"

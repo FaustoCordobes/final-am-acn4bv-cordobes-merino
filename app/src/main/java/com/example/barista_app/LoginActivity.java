@@ -45,6 +45,7 @@ public class LoginActivity extends AppCompatActivity {
         registerButton.setOnClickListener(v -> register());
         findViewById(R.id.login_register_button).setOnClickListener(v -> onRegisterShow());
         passwordConfirmInput = findViewById(R.id.login_password_confirm_input);
+        findViewById(R.id.login_forgot_password).setOnClickListener(v -> sendPasswordReset());
 
         auth = FirebaseAuth.getInstance();
         FirebaseUser user = auth.getCurrentUser();
@@ -110,6 +111,7 @@ public class LoginActivity extends AppCompatActivity {
 
                             auth.createUserWithEmailAndPassword(email, password)
                                     .addOnSuccessListener(result -> {
+                                        sendVerificationEmail(result.getUser());
                                         Map<String, Object> data = new HashMap<>();
                                         data.put("username", username);
                                         db.collection("users")
@@ -128,6 +130,27 @@ public class LoginActivity extends AppCompatActivity {
                     Toast.makeText(this, R.string.login_error_generic, Toast.LENGTH_SHORT).show();
                 });
     }
+    private void sendVerificationEmail(FirebaseUser newUser) {
+        if (newUser == null) {
+            return;
+        }
+        newUser.sendEmailVerification()
+                .addOnSuccessListener(unused -> Toast.makeText(this, R.string.verify_email_sent, Toast.LENGTH_LONG).show())
+                .addOnFailureListener(e -> Toast.makeText(this, R.string.verify_email_error, Toast.LENGTH_LONG).show());
+    }
+
+    private void sendPasswordReset() {
+        String email = emailInput.getText().toString().trim();
+        if (email.isEmpty()) {
+            Toast.makeText(this, R.string.reset_password_empty_email, Toast.LENGTH_SHORT).show();
+            emailInput.requestFocus();
+            return;
+        }
+        auth.sendPasswordResetEmail(email)
+                .addOnSuccessListener(unused -> Toast.makeText(this, getString(R.string.reset_password_sent, email), Toast.LENGTH_LONG).show())
+                .addOnFailureListener(e -> Toast.makeText(this, R.string.reset_password_error, Toast.LENGTH_LONG).show());
+    }
+
     private void goToMain() {
         startActivity(new Intent(this, MainActivity.class));
         finish();

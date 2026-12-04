@@ -222,4 +222,12 @@
     <string name="recipe_share_signature">Creado con %1$s</string>
 
     <string name="home_tip_title">Tip del barista</string>
+    <string name="login_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="reset_password_empty_email">Escribí tu correo arriba para recuperar la contraseña</string>
+    <string name="reset_password_sent">Te enviamos un correo a %1$s para cambiar tu contraseña</string>
+    <string name="reset_password_error">No pudimos enviar el correo. Revisá que esté bien escrito</string>
+    <string name="verify_email_sent">Te enviamos un correo para verificar tu cuenta</string>
+    <string name="verify_email_error">No pudimos enviar el correo de verificación</string>
+    <string name="verify_status_verified">✓ Correo verificado</string>
+    <string name="verify_status_pending">Correo sin verificar · Tocá para reenviar</string>
 </resources>

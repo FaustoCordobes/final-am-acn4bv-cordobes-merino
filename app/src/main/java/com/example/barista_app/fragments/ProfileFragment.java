@@ -48,6 +48,7 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
     private TextView favoritesValueTextView;
     private TextView averageValueTextView;
     private TextView emptyTextView;
+    private TextView verifyStatusTextView;
 
     public ProfileFragment() {
 
@@ -74,6 +75,7 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
         favoritesValueTextView = view.findViewById(R.id.profile_stat_favorites);
         averageValueTextView = view.findViewById(R.id.profile_stat_average);
         emptyTextView = view.findViewById(R.id.profile_empty);
+        verifyStatusTextView = view.findViewById(R.id.profile_verify_status);
 
         RecyclerView recipesList = view.findViewById(R.id.profile_recipes_list);
 
@@ -103,6 +105,7 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
     public void onResume() {
         super.onResume();
         showUserInfo();
+        showVerificationStatus();
         loadMyRecipes();
         loadFavoritesCount();
     }
@@ -131,6 +134,40 @@ public class ProfileFragment extends Fragment implements ProfileRecipeAdapter.Li
                     nameTextView.setText(username != null ? username : getString(R.string.profile_no_name));
                     if (username != null && !username.isEmpty()) {
                         avatarTextView.setText(username.substring(0, 1).toUpperCase(Locale.getDefault()));
+                    }
+                });
+    }
+
+    private void showVerificationStatus() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            return;
+        }
+        user.reload().addOnCompleteListener(task -> {
+            if (!isAdded()) {
+                return;
+            }
+            verifyStatusTextView.setVisibility(View.VISIBLE);
+            if (user.isEmailVerified()) {
+                verifyStatusTextView.setText(R.string.verify_status_verified);
+                verifyStatusTextView.setOnClickListener(null);
+            } else {
+                verifyStatusTextView.setText(R.string.verify_status_pending);
+                verifyStatusTextView.setOnClickListener(v -> resendVerificationEmail(user));
+            }
+        });
+    }
+
+    private void resendVerificationEmail(FirebaseUser user) {
+        user.sendEmailVerification()
+                .addOnSuccessListener(unused -> {
+                    if (isAdded()) {
+                        Toast.makeText(requireContext(), R.string.verify_email_sent, Toast.LENGTH_LONG).show();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    if (isAdded()) {
+                        Toast.makeText(requireContext(), R.string.verify_email_error, Toast.LENGTH_LONG).show();
                     }
                 });
     }

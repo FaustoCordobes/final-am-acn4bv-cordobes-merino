@@ -48,6 +48,15 @@
                 android:alpha="0.72"
                 style="@style/Text.Barista.Caption"
                 android:textColor="@color/ds_ink_dark" />
+
+            <TextView
+                android:id="@+id/profile_verify_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                style="@style/Text.Barista.Caption"
+                android:textColor="@color/ds_ink_dark"
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 
