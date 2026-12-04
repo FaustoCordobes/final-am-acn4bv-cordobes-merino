@@ -37,6 +37,13 @@
 ### Cuenta y perfil (Yo)
 - **Autenticación con Firebase Auth:** registro (con nombre de usuario único y confirmación de contraseña), inicio y cierre de sesión.
 - **Perfil:** cabecera con avatar y datos de la cuenta, estadísticas, lista de tus recetas con confirmación antes de borrar, interruptor de **modo oscuro** (se recuerda entre sesiones) y cierre de sesión.
+- **Verificación de correo:** al registrarse se envía un mail de verificación. En el perfil se ve si el correo está verificado y se puede reenviar el mail.
+- **Recuperar contraseña:** desde el Login, con «¿Olvidaste tu contraseña?», Firebase envía un mail para cambiarla.
+- **Editar perfil:** pantalla para cambiar el nombre de usuario (se valida que no esté en uso y se actualiza también en las recetas publicadas) y pedir el cambio de contraseña.
+
+### Historial local (Room)
+- En el Paso 4, el botón **«Ya lo preparé»** guarda el café en una base de datos local del celular, con el tiempo del cronómetro.
+- **Mi historial de cafés** (desde el perfil): lista de los cafés preparados por el usuario, con opción de borrar uno o todo el historial. Funciona sin conexión.
 
 ---
 
@@ -67,6 +74,7 @@ Toda la app se rediseñó con un sistema visual propio y coherente:
 | Imágenes | Glide (con imagen de reemplazo) + subida a Cloudinary |
 | Navegación | `NavigationRouter` con patrón Strategy |
 | Preferencias | `SharedPreferences` (modo oscuro) |
+| Base de datos local | Room (historial de cafés preparados) |
 | SDK | minSdk 24, targetSdk 37 |
 
 ### Estructura del proyecto
@@ -77,15 +85,18 @@ app/src/main/java/com/example/barista_app/
 ├── LoginActivity.java           # Inicio de sesión y registro
 ├── MethodDetailActivity.java    # Detalle de un método de preparación
 ├── RecipeDetailActivity.java    # Detalle, edición y publicación de una receta
+├── EditProfileActivity.java     # Edición del nombre de usuario y cambio de contraseña
+├── BrewHistoryActivity.java     # Historial local de cafés preparados
 ├── NavigationRouter.java        # Enrutador de pestañas
 ├── ImageLoader.java / UiUtils.java
 ├── strategy/                    # Estrategias de navegación (Home, Share, Favorite, Me)
 ├── fragments/                   # Home, CoffeeOrder, Share, IdealRecipes (Favoritos), Profile, TimerCalculator
 ├── components/                  # TimerComponent, CalculatorComponent, ButtonCalcTimer
-├── adapters/                    # RecipeAdapter, ProfileRecipeAdapter
+├── adapters/                    # RecipeAdapter, ProfileRecipeAdapter, BrewHistoryAdapter
 ├── models/                      # Recipe, CoffeeMethod
-└── data/                        # RecipeRepository, MethodRepository, MethodImages,
-                                 # ImageUploader, CloudinaryConfig
+└── data/                        # RecipeRepository, MethodRepository, UserRepository, MethodImages,
+    │                            # ImageUploader, CloudinaryConfig
+    └── local/                   # Room: AppDatabase, BrewEntry, BrewEntryDao, BrewHistoryRepository
 ```
 
 ### Colecciones de Firestore
